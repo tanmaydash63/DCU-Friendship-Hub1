@@ -136,8 +136,10 @@ io.on("connection", s => {
 setInterval(() => io.emit("stats", stats()), 5000);
 
 // ---------- অ্যাডমিন API ----------
-app.use(express.static(path.join(__dirname, "public")));
-app.use("/admin", auth, express.static(path.join(__dirname, "admin")));
+// সব ফাইল একই স্তরে থাকে; শুধু নিচের তালিকার ফাইলগুলোই বাইরে থেকে খোলা যায় (server.js বা ডাটাবেস নয়)
+const send = f => (q, r) => r.sendFile(path.join(__dirname, f));
+for (const [u, f] of [["/", "index.html"], ["/index.html", "index.html"], ["/manifest.webmanifest", "manifest.webmanifest"], ["/sw.js", "sw.js"], ["/icon-192.png", "icon-192.png"], ["/icon-512.png", "icon-512.png"]]) app.get(u, send(f));
+app.get("/admin", auth, send("admin.html"));
 app.use("/api/admin", auth, express.json());
 app.get("/api/admin/stats", (q, r) => r.json({ ...stats(), waiting: queue.length, chatting: pairs, total }));
 app.get("/api/admin/reports", (q, r) => r.json(db.prepare("select * from reports order by id desc limit 100").all()));

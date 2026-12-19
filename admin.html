@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCU Friendship Hub অ্যাডমিন</title>
+<style>
+body{font:15px system-ui,"Noto Sans Bengali",sans-serif;margin:0;background:#f4f4f6;color:#1a2238}
+main{max-width:900px;margin:auto;padding:16px}
+h1{color:#10285a;margin:8px 0}h2{margin:28px 0 6px;color:#8a1f33}
+.st{display:flex;gap:10px;flex-wrap:wrap}.st div{background:#fff;padding:10px 16px;border-radius:8px}.st b{display:block;font-size:22px}
+.card{background:#fff;border-radius:8px;padding:12px;margin:8px 0}
+button{padding:6px 11px;margin:4px 6px 0 0;border:0;border-radius:6px;background:#10285a;color:#fff;cursor:pointer;font:inherit}
+button.r{background:#8a1f33}
+pre{white-space:pre-wrap;background:#f4f4f6;padding:8px;border-radius:6px;margin:8px 0}
+small{color:#666}
+</style>
+</head>
+<body>
+<main>
+<h1>DCU Friendship Hub: অ্যাডমিন প্যানেল</h1>
+<div class="st" id="st"></div>
+<h2>কলেজ অনুযায়ী সক্রিয়</h2><div class="card" id="ac"></div>
+<h2>জেলা অনুযায়ী সক্রিয়</h2><div class="card" id="ad"></div>
+<h2>রিপোর্ট</h2><div id="rp"></div>
+<h2>ব্লক তালিকা</h2><div id="bl"></div>
+<h2>মতামত</h2><div id="fb"></div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function list(o){var k=Object.keys(o).sort(function(a,b){return o[b]-o[a]});return k.length?k.map(function(n){return"<div>"+esc(n)+": <b>"+o[n]+"</b></div>"}).join(""):"<small>কেউ নেই</small>"}
+function T(t){return new Date(t).toLocaleString("bn-BD")}
+function get(u){return fetch(u).then(function(r){return r.json()})}
+function act(path,did,hours){
+  fetch("/api/admin/"+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({did:did,hours:hours})}).then(load);
+}
+function load(){
+  get("/api/admin/stats").then(function(s){
+    $("ac").innerHTML=list(s.campus);$("ad").innerHTML=list(s.dist);
+    $("st").innerHTML=[["অনলাইন",s.online],["অপেক্ষায়",s.waiting],["চলমান চ্যাট",s.chatting],["মোট চ্যাট",s.total]]
+      .map(function(x){return"<div><b>"+x[1]+"</b>"+x[0]+"</div>"}).join("");
+  });
+  get("/api/admin/reports").then(function(a){
+    $("rp").innerHTML=a.length?a.map(function(r){
+      var tr=JSON.parse(r.transcript).map(function(m){return esc(m.who)+": "+esc(m.t)}).join("\n")||"(কোনো মেসেজ নেই)";
+      return'<div class="card"><b>#'+r.id+'</b> <small>'+T(r.at)+' · কারণ: '+esc(r.reason||"-")+' · রিপোর্টকৃত আইডি: '+esc(r.reported.slice(0,8))+'</small><pre>'+tr+'</pre>'
+        +'<button class="r" onclick="act(\'block\',\''+esc(r.reported)+'\',24)">২৪ ঘণ্টা ব্লক</button>'
+        +'<button class="r" onclick="act(\'block\',\''+esc(r.reported)+'\',87600)">স্থায়ী ব্লক</button></div>';
+    }).join(""):"<small>কোনো রিপোর্ট নেই</small>";
+  });
+  get("/api/admin/blocks").then(function(a){
+    $("bl").innerHTML=a.length?a.map(function(b){
+      return'<div class="card">'+esc(b.did.slice(0,8))+' <small>'+T(b.until)+' পর্যন্ত · '+esc(b.reason||"")+'</small> <button onclick="act(\'unblock\',\''+esc(b.did)+'\')">আনব্লক</button></div>';
+    }).join(""):"<small>কেউ ব্লক নেই</small>";
+  });
+  get("/api/admin/feedback").then(function(a){
+    $("fb").innerHTML=a.length?a.map(function(f){return'<div class="card">'+esc(f.text)+' <small>'+T(f.at)+'</small></div>'}).join(""):"<small>কোনো মতামত নেই</small>";
+  });
+}
+load();setInterval(load,10000);
+</script>
+</body>
+</html>
