@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>DCU Friendship Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#10285a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f6f4ef;--surface:#fff;--ink:#1a2238;--muted:#5d6580;--navy:#10285a;--maroon:#8a1f33;--saffron:#f08a1c;--line:#dcd8cf;--me:#10285a;--me-ink:#fff;--them:#ece8de;--them-ink:#1a2238;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1426;--surface:#16203a;--ink:#eef0f7;--muted:#9aa3bd;--line:#2a3558;--me:#f08a1c;--me-ink:#1a1206;--them:#222d4d;--them-ink:#eef0f7;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1426;--surface:#16203a;--ink:#eef0f7;--muted:#9aa3bd;--line:#2a3558;--me:#f08a1c;--me-ink:#1a1206;--them:#222d4d;--them-ink:#eef0f7;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:10}
+.app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+header{background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.crest{width:38px;height:38px;border-radius:50%;background:var(--saffron);display:grid;place-items:center;font-weight:700;color:var(--navy);border:3px solid var(--maroon);flex:none}
+header h1{font-size:16px;margin:0;font-weight:700;line-height:1.2}
+header small{opacity:.75;font-size:12px}
+header .sp{flex:1}
+.ib{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.ib:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+main{flex:1;overflow-y:auto;padding:20px 16px}
+.screen{display:none;height:100%}.screen.on{display:block}
+#chat.on{display:flex;flex-direction:column;padding:0}
+h2{font-size:26px;line-height:1.3;margin:4px 0 8px;color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:#fff}}
+:root[data-theme="dark"] h2{color:#fff}
+.lead{color:var(--muted);margin:0 0 20px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 4px}
+select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.seg button.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.check{display:flex;gap:10px;align-items:flex-start;margin:20px 0;font-weight:400;font-size:14px}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--maroon)}
+.check a{color:var(--maroon);font-weight:600;text-decoration:underline;cursor:pointer}
+.cta{width:100%;padding:14px;border:0;border-radius:10px;background:var(--maroon);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.cta:disabled{opacity:.4;cursor:not-allowed}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.bar b{flex:1}
+.bar button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.bar .end{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:80%;padding:9px 13px;border-radius:16px;word-wrap:break-word}
+.m.me{align-self:flex-end;background:var(--me);color:var(--me-ink);border-bottom-right-radius:4px}
+.m.them{align-self:flex-start;background:var(--them);color:var(--them-ink);border-bottom-left-radius:4px}
+.sys{align-self:center;font-size:13px;color:var(--muted);text-align:center;padding:4px 10px}
+.find{margin:auto;text-align:center;color:var(--muted)}
+.orbit{position:relative;width:120px;height:40px;margin:0 auto 12px}
+.orbit i{position:absolute;top:12px;width:16px;height:16px;border-radius:50%}
+.orbit i:first-child{background:var(--navy);left:0;animation:l 1.4s ease-in-out infinite alternate}
+.orbit i:last-child{background:var(--saffron);right:0;animation:r 1.4s ease-in-out infinite alternate}
+@keyframes l{to{left:52px}}@keyframes r{to{right:52px}}
+@media (prefers-reduced-motion:reduce){.orbit i{animation:none}.orbit i:first-child{left:30px}.orbit i:last-child{right:30px}}
+form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:var(--surface)}
+form input{flex:1;padding:11px 14px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font:inherit}
+form button{border:0;border-radius:22px;padding:0 18px;background:var(--saffron);color:#1a1206;font:inherit;font-weight:700;cursor:pointer}
+form:disabled{opacity:.5}
+.sheet{position:fixed;inset:0;background:rgba(10,15,30,.6);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.on{display:flex}
+.sheet>div{background:var(--surface);width:100%;max-width:520px;max-height:80%;overflow:auto;border-radius:16px 16px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.sheet h3{margin:0 0 8px;color:var(--maroon)}
+.lk{display:block;margin:14px auto 0;background:none;border:0;color:var(--maroon);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .lk{color:var(--saffron)}}
+:root[data-theme="dark"] .lk{color:var(--saffron)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.sheet h4{margin:16px 0 4px}
+textarea{width:100%;min-height:110px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+textarea:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.chip.sel{background:var(--saffron);border-color:var(--saffron);color:#1a1206}
+.rb{display:block;width:100%;text-align:left;padding:12px;margin:6px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.bar{gap:6px;padding:10px}
+.bar button{padding:5px 8px;font-size:12px}
+.sheet ol{padding-left:20px;margin:0 0 16px}.sheet li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="crest" aria-hidden="true">DCU</div>
+  <div><h1>DCU Friendship Hub</h1><small id="on">ডেমো ভার্সন</small></div>
+  <div class="sp"></div>
+  <button class="ib" id="live" type="button">🟢 লাইভ</button>
+  <button class="ib" id="theme" type="button">🌓 থিম</button>
+</header>
+<main>
+<section class="screen on" id="home">
+  <h2>ক্যাম্পাসের নতুন বন্ধু খুঁজুন</h2>
+  <p class="lead">নাম না জানিয়েই ঢাকা সেন্ট্রাল ইউনিভার্সিটির এক সহপাঠীর সাথে আড্ডা দিন। ভালো না লাগলে এক চাপে নতুন কাউকে খুঁজে নিন।</p>
+  <label for="dept">আপনার বিভাগ</label>
+  <select id="dept"><option>বলতে চাই না</option><option>সায়েন্স (Science)</option><option>কমার্স (Commerce)</option><option>আর্টস (Arts)</option></select>
+  <label for="ses">সেশন</label>
+  <select id="ses"><option>বলতে চাই না</option><option>২০২১-২২</option><option>২০২২-২৩</option><option>২০২৩-২৪</option><option>২০২৪-২৫</option><option>২০২৫-২৬</option></select>
+  <label for="camp">আপনার কলেজ</label>
+  <select id="camp"><option>বলতে চাই না</option></select>
+  <label for="dist">আপনার জেলা</label>
+  <select id="dist"><option>বলতে চাই না</option></select>
+  <label for="wd">কোন জেলার শিক্ষার্থীর সাথে কথা বলবেন?</label>
+  <select id="wd"><option>যে কোনো জেলা</option></select>
+  <label for="wc">কোন কলেজের শিক্ষার্থীর সাথে কথা বলবেন?</label>
+  <select id="wc"><option>যে কোনো কলেজ</option></select>
+  <label>আপনার আগ্রহ (ঐচ্ছিক, সর্বোচ্চ ৫টি)</label>
+  <div class="chips" id="tags"></div>
+  <label for="gen">আপনি</label>
+  <select id="gen"><option>বলতে চাই না</option><option>ছেলে</option><option>মেয়ে</option></select>
+  <label>কার সাথে কথা বলবেন?</label>
+  <div class="seg" id="want"><button type="button" class="sel">যে কারো সাথে</button><button type="button">ছেলে</button><button type="button">মেয়ে</button></div>
+  <label class="check"><input type="checkbox" id="ok"><span>আমার বয়স ১৮ বা তার বেশি এবং আমি <a id="rules">নিয়মাবলি</a> মেনে চলব।</span></label>
+  <button class="cta" id="start" disabled>আড্ডা শুরু করুন</button>
+  <button class="lk" id="fbk" type="button">মতামত পাঠান</button>
+  <p class="note">এটি একটি শিক্ষার্থী-উদ্যোগ, বিশ্ববিদ্যালয়ের অফিসিয়াল সেবা নয়। সাধারণ চ্যাট সংরক্ষিত হয় না, তবে কেউ রিপোর্ট করলে সেই চ্যাটের শেষ কিছু মেসেজ অ্যাডমিন দেখতে পারেন।</p>
+</section>
+<section class="screen" id="chat">
+  <div class="bar"><b id="who">খোঁজা হচ্ছে…</b><button type="button" id="blk">ব্লক</button><button type="button" id="report">রিপোর্ট</button><button type="button" id="next">নতুন খুঁজুন</button><button type="button" class="end" id="end">শেষ</button></div>
+  <div id="msgs" aria-live="polite"></div>
+  <form id="f"><input id="t" placeholder="কিছু লিখুন…" autocomplete="off" aria-label="মেসেজ"><button>পাঠান</button></form>
+</section>
+</main>
+</div>
+<div class="sheet" id="rpsheet"><div>
+  <h3>রিপোর্টের কারণ</h3>
+  <div id="rp-list"></div>
+  <button class="lk" id="rp-x" type="button">বাতিল</button>
+</div></div>
+<div class="sheet" id="livesheet"><div>
+  <h3>এখন অনলাইনে: <span id="lv-n">0</span> জন</h3>
+  <small id="lv-note"></small>
+  <h4>কলেজ অনুযায়ী (এই মুহূর্তে চ্যাটে)</h4><div id="lv-c"></div>
+  <h4>জেলা অনুযায়ী (এই মুহূর্তে চ্যাটে)</h4><div id="lv-d"></div>
+  <p class="note">শুধু সংখ্যা দেখানো হয়, কারো নাম বা পরিচয় নয়।</p>
+  <button class="cta" id="lv-x" type="button">বন্ধ করুন</button>
+</div></div>
+<div class="sheet" id="fbsheet"><div>
+  <h3>আপনার মতামত</h3>
+  <p class="lead">নাম-পরিচয় লাগবে না। মতামত সরাসরি অ্যাডমিনের কাছে পৌঁছাবে।</p>
+  <label for="fb-t">মতামত লিখুন</label>
+  <textarea id="fb-t" maxlength="1000"></textarea>
+  <p class="note" id="fb-ok" hidden>ধন্যবাদ, মতামত পাঠানো হয়েছে।</p>
+  <button class="cta" id="fb-send" type="button" style="margin-top:12px">মতামত পাঠান</button>
+  <button class="lk" id="fb-x" type="button">বন্ধ করুন</button>
+</div></div>
+<div class="sheet" id="sheet"><div>
+  <h3>নিয়মাবলি</h3>
+  <ol>
+    <li>সবার সাথে সম্মান রেখে কথা বলুন। হয়রানি ও গালিগালাজ নিষেধ।</li>
+    <li>ফোন নম্বর, ঠিকানা, আইডি বা ব্যক্তিগত ছবি শেয়ার করবেন না।</li>
+    <li>অস্বস্তি হলে “রিপোর্ট” চাপুন। বারবার রিপোর্ট পেলে সাময়িক ব্লক হবে।</li>
+    <li>বিভাগ ও সেশন আপনি নিজে বাছেন, যাচাই করা হয় না।</li>
+  </ol>
+  <button class="cta" id="close" type="button">বুঝেছি</button>
+</div></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+var DIST="ঢাকা,গাজীপুর,নারায়ণগঞ্জ,নরসিংদী,মানিকগঞ্জ,মুন্সিগঞ্জ,টাঙ্গাইল,কিশোরগঞ্জ,ফরিদপুর,গোপালগঞ্জ,মাদারীপুর,রাজবাড়ী,শরীয়তপুর,চট্টগ্রাম,কক্সবাজার,কুমিল্লা,ব্রাহ্মণবাড়িয়া,চাঁদপুর,ফেনী,নোয়াখালী,লক্ষ্মীপুর,খাগড়াছড়ি,রাঙামাটি,বান্দরবান,রাজশাহী,নাটোর,নওগাঁ,চাঁপাইনবাবগঞ্জ,পাবনা,সিরাজগঞ্জ,বগুড়া,জয়পুরহাট,খুলনা,বাগেরহাট,সাতক্ষীরা,যশোর,নড়াইল,মাগুরা,ঝিনাইদহ,কুষ্টিয়া,চুয়াডাঙ্গা,মেহেরপুর,বরিশাল,ভোলা,পটুয়াখালী,পিরোজপুর,ঝালকাঠি,বরগুনা,সিলেট,মৌলভীবাজার,হবিগঞ্জ,সুনামগঞ্জ,রংপুর,দিনাজপুর,কুড়িগ্রাম,গাইবান্ধা,লালমনিরহাট,নীলফামারী,পঞ্চগড়,ঠাকুরগাঁও,ময়মনসিংহ,জামালপুর,নেত্রকোণা,শেরপুর".split(",");
+["dist","wd"].forEach(function(id){DIST.forEach(function(d){var o=document.createElement("option");o.textContent=d;$(id).appendChild(o)})});
+var root=document.documentElement;
+try{var th=localStorage.getItem("th");if(th)root.setAttribute("data-theme",th)}catch(e){}
+$("theme").onclick=function(){
+  var dark=root.getAttribute("data-theme")==="dark"||(!root.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme:dark)").matches);
+  var n=dark?"light":"dark";root.setAttribute("data-theme",n);try{localStorage.setItem("th",n)}catch(e){}
+};
+$("ok").onchange=function(){$("start").disabled=!this.checked};
+document.querySelectorAll("#want button").forEach(function(b){b.onclick=function(){document.querySelectorAll("#want button").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel")}});
+$("rules").onclick=function(){$("sheet").classList.add("on")};
+$("close").onclick=function(){$("sheet").classList.remove("on")};
+var CAMPS=["ঢাকা কলেজ","ইডেন মহিলা কলেজ","বদরুন্নেসা গভর্নমেন্ট মহিলা কলেজ","সরকারি তিতুমির কলেজ","সরকারি বাংলা কলেজ","কবি নজরুল সরকারি কলেজ","শহীদ সোহরাওয়ার্দী সরকারি কলেজ"];
+CAMPS.forEach(function(n){var o=document.createElement("option");o.textContent=n;$("camp").appendChild(o)});
+function fill(el,o){el.innerHTML="";var k=Object.keys(o).sort(function(a,b){return o[b]-o[a]});if(!k.length){el.textContent="এখনো কেউ নেই";return}k.forEach(function(n){var r=document.createElement("div");r.className="row";var a=document.createElement("span");a.textContent=n;var b=document.createElement("b");b.textContent=o[n];r.appendChild(a);r.appendChild(b);el.appendChild(r)})}
+function renderStats(s){$("on").textContent="অনলাইন: "+s.online;$("lv-n").textContent=s.online;fill($("lv-c"),s.campus);fill($("lv-d"),s.dist)}
+var sendFeedback=function(){};
+$("live").onclick=function(){$("livesheet").classList.add("on")};
+$("lv-x").onclick=function(){$("livesheet").classList.remove("on")};
+$("fbk").onclick=function(){$("fb-ok").hidden=true;$("fbsheet").classList.add("on")};
+$("fb-x").onclick=function(){$("fbsheet").classList.remove("on")};
+$("fb-send").onclick=function(){var v=$("fb-t").value.trim();if(!v)return;sendFeedback(v);$("fb-t").value="";$("fb-ok").hidden=false};
+var TAGS=["গান","ক্রিকেট","বই","মুভি","গেমিং","ভ্রমণ","পড়াশোনা","খাবার"],sel=[];
+TAGS.forEach(function(n){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=n;b.onclick=function(){var i=sel.indexOf(n);if(i>=0){sel.splice(i,1);b.classList.remove("sel")}else if(sel.length<5){sel.push(n);b.classList.add("sel")}};$("tags").appendChild(b)});
+CAMPS.forEach(function(n){var o=document.createElement("option");o.textContent=n;$("wc").appendChild(o)});
+var REASONS=["হয়রানি","অশালীন কথা","স্প্যাম বা বিজ্ঞাপন","ভুয়া পরিচয়","অন্য কারণ"],doReport=function(){};
+REASONS.forEach(function(r){var b=document.createElement("button");b.type="button";b.className="rb";b.textContent=r;b.onclick=function(){$("rpsheet").classList.remove("on");doReport(r)};$("rp-list").appendChild(b)});
+$("rp-x").onclick=function(){$("rpsheet").classList.remove("on")};
+var ICE=["ক্যান্টিনের সেরা খাবার কোনটা?","ক্যাম্পাসে তোমার প্রিয় জায়গা কোনটা?","শেষ কোন সিনেমা বা সিরিজ দেখেছ?","একটা সুপারপাওয়ার পেলে কী চাইবে?","বৃষ্টির দিনে ক্যাম্পাসে কী করতে ভালো লাগে?"];
+function show(id){document.querySelectorAll(".screen").forEach(function(s){s.classList.remove("on")});$(id).classList.add("on")}
+function add(cls,txt){var d=document.createElement("div");d.className=cls;d.textContent=txt;$("msgs").appendChild(d);$("msgs").scrollTop=1e5;return d}
+var did;try{did=localStorage.getItem("did");if(!did){did=crypto.randomUUID();localStorage.setItem("did",did)}}catch(e){did=crypto.randomUUID()}
+var sock=io(),chatting=false;
+function val(id){return $(id).value}
+function lock(on){$("t").disabled=!on;$("f").style.opacity=on?1:.5}
+function searching(){
+  chatting=false;$("msgs").innerHTML="";$("who").textContent="খোঁজা হচ্ছে…";lock(false);
+  var f=document.createElement("div");f.className="find";
+  f.innerHTML='<div class="orbit"><i></i><i></i></div>একজন সহপাঠী খোঁজা হচ্ছে…';$("msgs").appendChild(f);
+}
+function join(){
+  var w=document.querySelector("#want .sel").textContent;
+  sock.emit("join",{did:did,campus:val("camp"),dept:val("dept"),ses:val("ses"),dist:val("dist"),gender:val("gen"),
+    want:(w==="ছেলে"||w==="মেয়ে")?w:"any",wantDist:val("wd")==="যে কোনো জেলা"?"any":val("wd"),
+    wantCampus:val("wc")==="যে কোনো কলেজ"?"any":val("wc"),tags:sel});
+}
+sock.on("stats",renderStats);
+sendFeedback=function(v){sock.emit("feedback",v)};
+sock.on("waiting",searching);
+sock.on("matched",function(p){
+  chatting=true;$("msgs").innerHTML="";$("who").textContent="অপরিচিত সহপাঠী";
+  add("sys","যুক্ত হয়েছেন: "+p.campus+", "+p.dept+", "+p.ses+", "+p.dist+" জেলা");
+  if(p.common&&p.common.length)add("sys","আপনাদের মিল: "+p.common.join(", "));
+  if(p.ice)add("sys","💬 আইসব্রেকার: "+p.ice);lock(true);$("t").focus();
+});
+sock.on("msg",function(t){add("m them",t)});
+sock.on("ended",function(){chatting=false;add("sys","সঙ্গী চ্যাট শেষ করেছেন। “নতুন খুঁজুন” চাপুন।");lock(false)});
+sock.on("blocked",function(){chatting=false;lock(false);show("chat");$("msgs").innerHTML="";add("sys","আপনাকে সাময়িকভাবে ব্লক করা হয়েছে। পরে আবার চেষ্টা করুন।")});
+sock.on("notice",function(t){add("sys",t)});
+sock.on("disconnect",function(){chatting=false;lock(false);add("sys","সংযোগ বিচ্ছিন্ন হয়েছে। পেজটি রিলোড করুন।")});
+$("start").onclick=function(){show("chat");searching();join()};
+$("next").onclick=function(){searching();sock.emit("next")};
+$("end").onclick=function(){sock.emit("end");show("home")};
+$("report").onclick=function(){$("rpsheet").classList.add("on")};
+doReport=function(r){sock.emit("report",r);add("sys","রিপোর্ট পাঠানো হয়েছে। ধন্যবাদ।")};
+$("blk").onclick=function(){sock.emit("blockpeer");searching()};
+var lt=0,tt;
+$("t").oninput=function(){var n=Date.now();if(chatting&&n-lt>1500){lt=n;sock.emit("typing")}};
+sock.on("typing",function(){$("who").textContent="অপরিচিত সহপাঠী · টাইপ করছে…";clearTimeout(tt);tt=setTimeout(function(){if(chatting)$("who").textContent="অপরিচিত সহপাঠী"},2000)});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js");
+$("f").onsubmit=function(e){
+  e.preventDefault();var v=$("t").value.trim();if(!v||!chatting)return;
+  add("m me",v);$("t").value="";sock.emit("msg",v);
+};
+</script>
+</body>
+</html>
